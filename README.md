@@ -65,3 +65,19 @@ En producción, `DevelopmentSessionTokenProvider` debe sustituirse por un adapta
 - Jefferson Rosas Chambilla — 2021072618 — `Ankluna72`
 
 # SM2_ExamenUnidad3
+
+## Examen práctico de Unidad III · Tipo 3
+
+### Ítem 1: compilación después de pruebas
+
+El workflow `.github/workflows/build.yml` trabaja con `aplicacion_estudiante` en los push y pull request dirigidos a `main`. El job `build` depende de `test`, que ejecuta `flutter analyze` y `flutter test`; después genera el APK y el AAB de release y publica ambos durante 7 días con el nombre `app-<versión>-<número de ejecución>`.
+
+Cambios realizados:
+
+- Se agregó el workflow de análisis, pruebas, compilación y publicación del artefacto.
+- La versión del artefacto se obtiene de `aplicacion_estudiante/pubspec.yaml`.
+
+Archivos afectados:
+
+- `.github/workflows/build.yml`
+- `README.md`
