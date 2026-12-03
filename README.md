@@ -83,3 +83,20 @@ Archivos afectados:
 
 - `.github/workflows/build.yml`
 - `README.md`
+
+### Ítem 2: firma con GitHub Secrets
+
+El job `build` reconstruye el keystore temporalmente en el ejecutor usando `KEYSTORE_BASE64`. Gradle lee `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD` desde variables de entorno; luego `apksigner verify --print-certs` muestra el certificado y falla si encuentra `CN=Android Debug`.
+
+Cambios realizados:
+
+- Se configuró la firma release para usar el keystore de GitHub Secrets.
+- Se excluyeron keystores y `key.properties` de Git.
+- Se agregó la verificación del certificado del APK antes de generar el AAB.
+
+Archivos afectados:
+
+- `.github/workflows/build.yml`
+- `.gitignore`
+- `aplicacion_estudiante/android/app/build.gradle.kts`
+- `README.md`

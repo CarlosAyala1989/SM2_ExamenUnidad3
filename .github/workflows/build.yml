@@ -60,12 +60,54 @@ jobs:
         working-directory: aplicacion_estudiante
         run: flutter pub get
 
+      - name: Reconstruir keystore desde GitHub Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
+        run: |
+          if [[ -z "${KEYSTORE_BASE64:-}" || -z "${KEYSTORE_PASSWORD:-}" || -z "${KEY_ALIAS:-}" || -z "${KEY_PASSWORD:-}" ]]; then
+            echo "Falta uno de los secretos de firma de Android." >&2
+            exit 1
+          fi
+
+          keystore_path="$RUNNER_TEMP/upload-keystore.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          chmod 600 "$keystore_path"
+          printf 'KEYSTORE_PATH=%s\n' "$keystore_path" >> "$GITHUB_ENV"
+
       - name: Generar APK release
         working-directory: aplicacion_estudiante
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: flutter build apk --release
+
+      - name: Verificar que el APK no use la firma debug
+        shell: bash
+        run: |
+          apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          if [[ -z "$apksigner" ]]; then
+            echo "No se encontró apksigner en Android SDK build-tools." >&2
+            exit 1
+          fi
+
+          signature_output="$("$apksigner" verify --print-certs aplicacion_estudiante/build/app/outputs/flutter-apk/app-release.apk)"
+          printf '%s\n' "$signature_output"
+          if grep -Fq 'CN=Android Debug' <<< "$signature_output"; then
+            echo "El APK está firmado con el certificado debug." >&2
+            exit 1
+          fi
 
       - name: Generar AAB release
         working-directory: aplicacion_estudiante
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: flutter build appbundle --release
 
       - name: Leer versión de la app
