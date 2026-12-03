@@ -77,6 +77,7 @@ Cambios realizados:
 - Se agregó el workflow de análisis, pruebas, compilación y publicación del artefacto.
 - La versión del artefacto se obtiene de `aplicacion_estudiante/pubspec.yaml`.
 - Flutter 3.44.0 se usa en ambos jobs para que las herramientas sean consistentes.
+- Se habilitó caché de Gradle para reducir las descargas del build Android.
 
 Archivos afectados:
 
