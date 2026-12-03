@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../features/app_info/presentation/views/acerca_de_page.dart';
 import '../../features/biometria/data/local_auth_autenticador.dart';
 import '../../features/biometria/data/preferencia_biometria_secure_storage.dart';
 import '../../features/biometria/domain/usecases/bloqueo_biometrico_use_case.dart';
@@ -157,6 +158,9 @@ final class AppDependencies {
         ).push(MaterialPageRoute<void>(builder: (_) => buildLoginPage())),
         onVerAvisoPrivacidad: () => abrirAvisoPrivacidad(context),
         onVerCuentaAyuda: () => abrirCuentaAyuda(context),
+        onVerAcercaDe: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const AcercaDePage())),
       ),
     );
   }

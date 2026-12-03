@@ -100,3 +100,17 @@ Archivos afectados:
 - `.gitignore`
 - `aplicacion_estudiante/android/app/build.gradle.kts`
 - `README.md`
+
+### Ítem 3: versión y número de compilación
+
+El workflow calcula `versionName` desde la etiqueta `vX.Y.Z` cuando el evento viene de un tag; para ramas y pull requests usa la versión de `pubspec.yaml`. En ambos APK y AAB, `versionCode` toma `github.run_number`. La pantalla `Acerca de` lee `versionName` y `versionCode` del paquete Android en tiempo de ejecución con `package_info_plus` y se abre desde Bienvenida.
+
+Archivos afectados:
+
+- `.github/workflows/build.yml`
+- `aplicacion_estudiante/pubspec.yaml`
+- `aplicacion_estudiante/pubspec.lock`
+- `aplicacion_estudiante/lib/features/app_info/presentation/views/acerca_de_page.dart`
+- `aplicacion_estudiante/lib/features/login_estudiante/presentation/views/bienvenida_page.dart`
+- `aplicacion_estudiante/lib/core/di/app_dependencies.dart`
+- `README.md`

@@ -13,12 +13,14 @@ class BienvenidaPage extends StatelessWidget {
     required this.onIniciarSesion,
     this.onVerAvisoPrivacidad,
     this.onVerCuentaAyuda,
+    this.onVerAcercaDe,
     super.key,
   });
 
   final VoidCallback onIniciarSesion;
   final VoidCallback? onVerAvisoPrivacidad;
   final VoidCallback? onVerCuentaAyuda;
+  final VoidCallback? onVerAcercaDe;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +91,12 @@ class BienvenidaPage extends StatelessWidget {
                       onPressed: onVerCuentaAyuda,
                       icon: const Icon(Icons.help_outline),
                       label: const Text(AppStrings.accountHelpTitle),
+                    ),
+                  if (onVerAcercaDe != null)
+                    TextButton.icon(
+                      onPressed: onVerAcercaDe,
+                      icon: const Icon(Icons.info_outline),
+                      label: const Text('Acerca de'),
                     ),
                   const SizedBox(height: 32),
                   const _PieInstitucional(),
