@@ -113,4 +113,6 @@ Archivos afectados:
 - `aplicacion_estudiante/lib/features/app_info/presentation/views/acerca_de_page.dart`
 - `aplicacion_estudiante/lib/features/login_estudiante/presentation/views/bienvenida_page.dart`
 - `aplicacion_estudiante/lib/core/di/app_dependencies.dart`
+- `docs/evidencias/U3/README.md`
+- `docs/evidencias/U3/punto3-version-run5.png`
 - `README.md`
