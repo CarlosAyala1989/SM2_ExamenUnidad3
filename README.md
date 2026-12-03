@@ -70,12 +70,13 @@ En producción, `DevelopmentSessionTokenProvider` debe sustituirse por un adapta
 
 ### Ítem 1: compilación después de pruebas
 
-El workflow `.github/workflows/build.yml` trabaja con `aplicacion_estudiante` en los push y pull request dirigidos a `main`. El job `build` depende de `test`, que ejecuta `flutter analyze` y `flutter test`; después genera el APK y el AAB de release y publica ambos durante 7 días con el nombre `app-<versión>-<número de ejecución>`.
+El workflow `.github/workflows/build.yml` trabaja con `aplicacion_estudiante` en los push y pull request dirigidos a `main`. El job `build` depende de `test`, que ejecuta `flutter analyze` y `flutter test`; después genera el APK y el AAB de release y publica ambos durante 7 días con el nombre `app-<versión>-<número de ejecución>`. Se fija Flutter 3.44.0, compatible con el SDK Dart declarado por la app.
 
 Cambios realizados:
 
 - Se agregó el workflow de análisis, pruebas, compilación y publicación del artefacto.
 - La versión del artefacto se obtiene de `aplicacion_estudiante/pubspec.yaml`.
+- Flutter 3.44.0 se usa en ambos jobs para que las herramientas sean consistentes.
 
 Archivos afectados:
 
